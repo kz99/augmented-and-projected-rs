@@ -3,6 +3,9 @@
 *.fls
 *.log
 *.out
+*.synctex
 *.synctex.gz
+*.synctex(busy)
+*.synctex.gz(busy)
 *.toc
 .DS_Store

@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["protocols/*", "examples/encoders"]
+exclude = ["vendor/Plonky3"]
+
+[workspace.package]
+license = "MIT"
+repository = "https://github.com/kz99/augmented-and-projected-rs"
+
+# This snapshot includes the benchmark patches listed in vendor/README.md.
+[workspace.metadata.plonky3]
+version = "0.8.0"
+sha256 = "d9fd4962ee2605fc0c7d4a44eeceb86bf4aaa3d041a2b055ff39be403ed51b4f"
+upstream = "https://github.com/Plonky3/Plonky3"
+rev = "0d803737b681774186cd283b1fd2d8e493655c82"
+
+[workspace.dependencies]
+rand = "0.10"
+p3-binary-field = { version = "=0.8.0", path = "vendor/Plonky3/binary-field" }
+p3-challenger = { version = "=0.8.0", path = "vendor/Plonky3/challenger" }
+p3-commit = { version = "=0.8.0", path = "vendor/Plonky3/commit" }
+p3-field = { version = "=0.8.0", path = "vendor/Plonky3/field" }
+p3-keccak = { version = "=0.8.0", path = "vendor/Plonky3/keccak" }
+p3-matrix = { version = "=0.8.0", path = "vendor/Plonky3/matrix" }
+p3-merkle-tree = { version = "=0.8.0", path = "vendor/Plonky3/merkle-tree" }
+p3-multilinear-util = { version = "=0.8.0", path = "vendor/Plonky3/multilinear-util" }
+p3-sumcheck = { version = "=0.8.0", path = "vendor/Plonky3/sumcheck", features = ["serial-materialized-commit"] }
+p3-symmetric = { version = "=0.8.0", path = "vendor/Plonky3/symmetric" }
+cc = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

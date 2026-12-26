@@ -1,0 +1,12 @@
+[package]
+name = "encoders"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+pcs-rs = { path = "../../protocols/rs", default-features = false }
+pcs-elliptic = { path = "../../protocols/elliptic", default-features = false }
+pcs-projected = { path = "../../protocols/projected", default-features = false }

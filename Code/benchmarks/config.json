@@ -1,0 +1,146 @@
+{
+  "trials": 15,
+  "workers": 8,
+  "verifier_workers": 1,
+  "fold": 16,
+  "terminal": 256,
+  "security_bits": 100,
+  "projection_bits": 64,
+  "encoding": {
+    "blocklength": 262144,
+    "seed_variables": 20,
+    "tuning_source": {"variables": 20, "rate_denominator": 4},
+    "projection_bits": [64, 128],
+    "widths": [13, 25, 50],
+    "augmented_by_rate_denominator": {
+      "2": [{"spacing": 8, "width": 14}, {"spacing": 16, "width": 34}, {"spacing": 32, "width": 92}],
+      "4": [{"spacing": 16, "width": 33}, {"spacing": 32, "width": 75}, {"spacing": 64, "width": 206}],
+      "8": [{"spacing": 16, "width": 32}, {"spacing": 32, "width": 69}, {"spacing": 64, "width": 159}],
+      "16": [{"spacing": 32, "width": 67}, {"spacing": 64, "width": 144}, {"spacing": 128, "width": 337}],
+      "32": [{"spacing": 32, "width": 66}, {"spacing": 64, "width": 137}, {"spacing": 128, "width": 296}],
+      "64": [{"spacing": 32, "width": 65}, {"spacing": 64, "width": 134}, {"spacing": 128, "width": 279}]
+    }
+  },
+  "pcs": [
+    {"profile": "elliptic", "variables": 16, "tuning": {"terminal_lookup": true, "paired_windows": true, "window_tile": 2048}, "rounds": [
+      {"rate_denominator": 4, "agreement": 4608, "list_bits": 177, "ood": 12, "queries": 55, "checks": 512, "spacing": 28, "window": 74, "stride": 8, "dimension": 47},
+      {"rate_denominator": 8, "agreement": 384, "list_bits": 64, "ood": 9, "queries": 42, "checks": 128, "spacing": 14, "window": 30, "stride": 2, "dimension": 17}
+    ]},
+    {"profile": "projected", "variables": 16, "tuning": {"projection_strips": 16}, "rounds": [
+      {"rate_denominator": 4, "agreement": 5325, "list_bits": 4, "ood": 7, "queries": 62, "width": 13, "full_field": {"agreement": 5229, "queries": 61}},
+      {"rate_denominator": 8, "agreement": 421, "list_bits": 4, "ood": 7, "queries": 44, "width": 13, "full_field": {"agreement": 415}}
+    ]},
+    {"profile": "rs", "variables": 16, "tuning": {"split_rs": true, "tree_block": 1024}, "rounds": [
+      {"rate_denominator": 4, "agreement": 8191, "list_bits": 26, "ood": 8, "queries": 100},
+      {"rate_denominator": 8, "agreement": 723, "list_bits": 11, "ood": 8, "queries": 67}
+    ]},
+    {"profile": "elliptic", "variables": 16, "tuning": {"terminal_lookup": true, "paired_windows": true, "window_tile": 2048}, "rounds": [
+      {"rate_denominator": 16, "agreement": 5120, "list_bits": 407, "ood": 17, "queries": 28, "checks": 1024, "spacing": 56, "window": 137, "stride": 4, "dimension": 82},
+      {"rate_denominator": 32, "agreement": 491, "list_bits": 182, "ood": 12, "queries": 25, "checks": 256, "spacing": 28, "window": 65, "stride": 2, "dimension": 38}
+    ]},
+    {"profile": "projected", "variables": 16, "tuning": {"projection_strips": 16}, "rounds": [
+      {"rate_denominator": 16, "agreement": 7091, "list_bits": 5, "ood": 7, "queries": 32, "width": 25, "full_field": {"agreement": 6889, "queries": 31}},
+      {"rate_denominator": 32, "agreement": 625, "list_bits": 5, "ood": 7, "queries": 27, "width": 25, "full_field": {"agreement": 616}}
+    ]},
+    {"profile": "rs", "variables": 16, "tuning": {"tree_block": 1024}, "rounds": [
+      {"rate_denominator": 16, "agreement": 16382, "list_bits": 28, "ood": 8, "queries": 50},
+      {"rate_denominator": 32, "agreement": 1446, "list_bits": 13, "ood": 8, "queries": 40}
+    ]},
+    {"profile": "elliptic", "variables": 20, "tuning": {"tensor_verify": true, "paired_windows": true}, "rounds": [
+      {"rate_denominator": 4, "agreement": 69632, "list_bits": 415, "ood": 17, "queries": 53, "checks": 4096, "spacing": 64, "window": 206, "stride": 16, "dimension": 143},
+      {"rate_denominator": 8, "agreement": 4726, "list_bits": 355, "ood": 16, "queries": 36, "checks": 1024, "spacing": 30, "window": 112, "stride": 4, "dimension": 83},
+      {"rate_denominator": 16, "agreement": 325, "list_bits": 373, "ood": 16, "queries": 28, "checks": 128, "spacing": 28, "window": 108, "stride": 2, "dimension": 81}
+    ]},
+    {"profile": "projected", "variables": 20, "tuning": {"projection_strips": 64}, "rounds": [
+      {"rate_denominator": 4, "agreement": 85114, "list_bits": 4, "ood": 7, "queries": 62, "width": 13, "full_field": {"agreement": 83492, "queries": 61}},
+      {"rate_denominator": 8, "agreement": 6607, "list_bits": 4, "ood": 7, "queries": 44, "width": 13, "full_field": {"agreement": 6466, "queries": 43}},
+      {"rate_denominator": 16, "agreement": 573, "list_bits": 4, "ood": 7, "queries": 36, "width": 13, "full_field": {"agreement": 566, "queries": 35}}
+    ]},
+    {"profile": "rs", "variables": 20, "tuning": {"split_rs": true, "tree_block": 1024}, "rounds": [
+      {"rate_denominator": 4, "agreement": 131071, "list_bits": 34, "ood": 8, "queries": 100},
+      {"rate_denominator": 8, "agreement": 11584, "list_bits": 16, "ood": 8, "queries": 67},
+      {"rate_denominator": 16, "agreement": 1022, "list_bits": 20, "ood": 8, "queries": 50}
+    ]},
+    {"profile": "elliptic", "variables": 20, "tuning": {"terminal_lookup": true, "tensor_verify": true}, "rounds": [
+      {"rate_denominator": 16, "agreement": 81920, "list_bits": 454, "ood": 18, "queries": 28, "checks": 32768, "spacing": 28, "window": 117, "stride": 2, "dimension": 90},
+      {"rate_denominator": 32, "agreement": 6249, "list_bits": 395, "ood": 17, "queries": 23, "checks": 4096, "spacing": 28, "window": 100, "stride": 2, "dimension": 73},
+      {"rate_denominator": 64, "agreement": 507, "list_bits": 412, "ood": 17, "queries": 20, "checks": 512, "spacing": 28, "window": 101, "stride": 1, "dimension": 74}
+    ]},
+    {"profile": "projected", "variables": 20, "tuning": {"projection_strips": 16}, "rounds": [
+      {"rate_denominator": 16, "agreement": 113311, "list_bits": 5, "ood": 7, "queries": 32, "width": 25, "full_field": {"agreement": 109884, "queries": 31}},
+      {"rate_denominator": 32, "agreement": 9729, "list_bits": 5, "ood": 7, "queries": 27, "width": 25, "full_field": {"agreement": 9495}},
+      {"rate_denominator": 64, "agreement": 946, "list_bits": 5, "ood": 7, "queries": 25, "width": 25, "full_field": {"agreement": 935}}
+    ]},
+    {"profile": "rs", "variables": 20, "tuning": {"tree_block": 1024}, "rounds": [
+      {"rate_denominator": 16, "agreement": 262142, "list_bits": 36, "ood": 8, "queries": 50},
+      {"rate_denominator": 32, "agreement": 23168, "list_bits": 18, "ood": 8, "queries": 40},
+      {"rate_denominator": 64, "agreement": 2044, "list_bits": 21, "ood": 8, "queries": 34}
+    ]},
+    {"profile": "elliptic", "variables": 24, "tuning": {"tensor_verify": true, "paired_windows": true}, "rounds": [
+      {"rate_denominator": 4, "agreement": 1114112, "list_bits": 416, "ood": 17, "queries": 53, "checks": 65536, "spacing": 64, "window": 206, "stride": 16, "dimension": 143},
+      {"rate_denominator": 8, "agreement": 75576, "list_bits": 372, "ood": 16, "queries": 36, "checks": 16384, "spacing": 28, "window": 113, "stride": 4, "dimension": 86},
+      {"rate_denominator": 16, "agreement": 5148, "list_bits": 431, "ood": 18, "queries": 28, "checks": 2048, "spacing": 28, "window": 114, "stride": 2, "dimension": 87},
+      {"rate_denominator": 32, "agreement": 393, "list_bits": 372, "ood": 16, "queries": 23, "checks": 256, "spacing": 28, "window": 99, "stride": 2, "dimension": 72}
+    ]},
+    {"profile": "projected", "variables": 24, "tuning": {"projection_strips": 16}, "rounds": [
+      {"rate_denominator": 4, "agreement": 1361741, "list_bits": 4, "ood": 7, "queries": 62, "width": 13, "full_field": {"agreement": 1335711, "queries": 61}},
+      {"rate_denominator": 8, "agreement": 105654, "list_bits": 4, "ood": 7, "queries": 44, "width": 13, "full_field": {"agreement": 103282, "queries": 43}},
+      {"rate_denominator": 16, "agreement": 9051, "list_bits": 4, "ood": 7, "queries": 36, "width": 13, "full_field": {"agreement": 8877, "queries": 35}},
+      {"rate_denominator": 32, "agreement": 871, "list_bits": 4, "ood": 7, "queries": 31, "width": 13, "full_field": {"agreement": 862}}
+    ]},
+    {"profile": "rs", "variables": 24, "tuning": {"tree_block": 1024}, "rounds": [
+      {"rate_denominator": 4, "agreement": 2097151, "list_bits": 42, "ood": 8, "queries": 100},
+      {"rate_denominator": 8, "agreement": 185363, "list_bits": 19, "ood": 8, "queries": 67},
+      {"rate_denominator": 16, "agreement": 16382, "list_bits": 28, "ood": 8, "queries": 50},
+      {"rate_denominator": 32, "agreement": 1446, "list_bits": 13, "ood": 8, "queries": 40}
+    ]},
+    {"profile": "elliptic", "variables": 24, "tuning": {"tensor_verify": true, "paired_windows": true}, "rounds": [
+      {"rate_denominator": 16, "agreement": 1310720, "list_bits": 411, "ood": 17, "queries": 28, "checks": 262144, "spacing": 56, "window": 137, "stride": 4, "dimension": 82},
+      {"rate_denominator": 32, "agreement": 138098, "list_bits": 156, "ood": 11, "queries": 26, "checks": 65536, "spacing": 28, "window": 61, "stride": 2, "dimension": 34},
+      {"rate_denominator": 64, "agreement": 14050, "list_bits": 152, "ood": 11, "queries": 24, "checks": 8192, "spacing": 28, "window": 60, "stride": 1, "dimension": 33},
+      {"rate_denominator": 128, "agreement": 841, "list_bits": 340, "ood": 15, "queries": 19, "checks": 1024, "spacing": 28, "window": 88, "stride": 1, "dimension": 61}
+    ]},
+    {"profile": "projected", "variables": 24, "tuning": {"projection_strips": 16}, "rounds": [
+      {"rate_denominator": 16, "agreement": 1812837, "list_bits": 5, "ood": 7, "queries": 32, "width": 25, "full_field": {"agreement": 1757810, "queries": 31}},
+      {"rate_denominator": 32, "agreement": 155544, "list_bits": 5, "ood": 7, "queries": 27, "width": 25, "full_field": {"agreement": 151569}},
+      {"rate_denominator": 64, "agreement": 14882, "list_bits": 5, "ood": 7, "queries": 25, "width": 25, "full_field": {"agreement": 14594, "queries": 24}},
+      {"rate_denominator": 128, "agreement": 1582, "list_bits": 5, "ood": 7, "queries": 23, "width": 25, "full_field": {"agreement": 1568}}
+    ]},
+    {"profile": "rs", "variables": 24, "tuning": {"tree_block": 1024}, "rounds": [
+      {"rate_denominator": 16, "agreement": 4194302, "list_bits": 44, "ood": 8, "queries": 50},
+      {"rate_denominator": 32, "agreement": 370725, "list_bits": 22, "ood": 8, "queries": 40},
+      {"rate_denominator": 64, "agreement": 32764, "list_bits": 29, "ood": 8, "queries": 34},
+      {"rate_denominator": 128, "agreement": 2891, "list_bits": 16, "ood": 8, "queries": 29}
+    ]},
+    {"profile": "projected-opt", "variables": 16, "tuning": {"projection_strips": 16}, "rounds": [
+      {"rate_denominator": 4, "agreement": 5325, "list_bits": 4, "ood": 7, "queries": 62, "width": 13},
+      {"rate_denominator": 16, "agreement": 426, "list_bits": 6, "ood": 7, "queries": 31, "width": 39}
+    ]},
+    {"profile": "projected-opt", "variables": 16, "tuning": {"projection_strips": 16}, "rounds": [
+      {"rate_denominator": 16, "agreement": 7091, "list_bits": 5, "ood": 7, "queries": 32, "width": 25},
+      {"rate_denominator": 64, "agreement": 673, "list_bits": 6, "ood": 7, "queries": 22, "width": 50}
+    ]},
+    {"profile": "projected-opt", "variables": 20, "tuning": {"projection_strips": 16}, "rounds": [
+      {"rate_denominator": 4, "agreement": 85114, "list_bits": 4, "ood": 7, "queries": 62, "width": 13},
+      {"rate_denominator": 16, "agreement": 5760, "list_bits": 6, "ood": 7, "queries": 29, "width": 64},
+      {"rate_denominator": 64, "agreement": 588, "list_bits": 7, "ood": 7, "queries": 21, "width": 82}
+    ]},
+    {"profile": "projected-opt", "variables": 20, "tuning": {"projection_strips": 16}, "rounds": [
+      {"rate_denominator": 16, "agreement": 113311, "list_bits": 5, "ood": 7, "queries": 32, "width": 25},
+      {"rate_denominator": 64, "agreement": 9235, "list_bits": 6, "ood": 7, "queries": 21, "width": 61},
+      {"rate_denominator": 256, "agreement": 1351, "list_bits": 7, "ood": 7, "queries": 18, "width": 67}
+    ]},
+    {"profile": "projected-opt", "variables": 24, "tuning": {"projection_strips": 16}, "rounds": [
+      {"rate_denominator": 4, "agreement": 1361741, "list_bits": 4, "ood": 7, "queries": 62, "width": 13},
+      {"rate_denominator": 16, "agreement": 92442, "list_bits": 6, "ood": 7, "queries": 29, "width": 61},
+      {"rate_denominator": 64, "agreement": 9235, "list_bits": 6, "ood": 7, "queries": 21, "width": 61},
+      {"rate_denominator": 256, "agreement": 1351, "list_bits": 7, "ood": 7, "queries": 18, "width": 67}
+    ]},
+    {"profile": "projected-opt", "variables": 24, "tuning": {"projection_strips": 16}, "rounds": [
+      {"rate_denominator": 16, "agreement": 1812837, "list_bits": 5, "ood": 7, "queries": 32, "width": 25},
+      {"rate_denominator": 64, "agreement": 172033, "list_bits": 6, "ood": 7, "queries": 22, "width": 44},
+      {"rate_denominator": 256, "agreement": 21632, "list_bits": 6, "ood": 7, "queries": 18, "width": 63},
+      {"rate_denominator": 512, "agreement": 2174, "list_bits": 7, "ood": 7, "queries": 17, "width": 73}
+    ]}
+  ]
+}

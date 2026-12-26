@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or its benchmarks, please cite the accompanying paper."
+title: "Augmented and Projected Reed-Solomon Codes"
+type: software
+authors:
+  - name: "The augmented-and-projected-rs contributors"
+repository-code: "https://github.com/kz99/augmented-and-projected-rs"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Near-Capacity List-Decoding and Polynomial Commitment Schemes via Augmented and Projected Reed-Solomon Codes"
+  authors:
+    - family-names: Guruswami
+      given-names: Venkatesan
+    - family-names: Zheng
+      given-names: Kai Zhe
+  year: 2026
+  url: "https://github.com/kz99/augmented-and-projected-rs/blob/main/augmented-rs-subspace-designs.pdf"

@@ -1,0 +1,14 @@
+/build/
+**/target/
+__pycache__/
+.DS_Store
+
+/target/
+
+# Archived measurements consumed by check.py.
+!/benchmarks/paper/raw/**/*.log
+!/benchmarks/encoding/rotated/logs/*.log
+/pcs-results/
+/encoding-results/
+/reports/
+/fresh-reports/

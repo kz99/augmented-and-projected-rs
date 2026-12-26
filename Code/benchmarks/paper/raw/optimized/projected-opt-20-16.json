@@ -1,0 +1,10 @@
+{
+  "start": 1798258401.623444,
+  "end": 1798258404.63608,
+  "workers": 8,
+  "verifier_workers": 1,
+  "binary_sha256": "2e54b15bf4f3ab5fbba03696f9572c4dec6fbb89e108f7a207eb740a0098ec89",
+  "plan_sha256": "bb678277a82a6679ac761bd9dd2f680f4f43debf5ce027d199c7381bc229e652",
+  "raw_sha256": "57c323ef92aa02d6db0944bef98aabb7d875cad12ca88e1b20f4cef8c612c5e3",
+  "log_sha256": "a1f9cdb009c46c2be94946a342c162381872fbe1ed31f1e00e17b5c8452cd859"
+}

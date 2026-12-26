@@ -1,0 +1,101 @@
+% Uniform 16-way rows of the PCS benchmark table.
+\begingroup
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{14243A}
+\definecolor{muted}{HTML}{52647A}
+\definecolor{grid}{HTML}{E2E8F0}
+\definecolor{elliptic}{HTML}{245DA8}
+\definecolor{projected}{HTML}{873B91}
+\definecolor{ligerito}{HTML}{B74625}
+\definecolor{optimized}{HTML}{007C65}
+\tikzset{
+  front/.style={star,star points=5,star point ratio=2.16,minimum size=10pt,
+    inner sep=0pt,outer sep=0pt,draw=white,line width=.55pt},
+  dot/.style={circle,minimum size=6.3pt,inner sep=0pt,outer sep=0pt,draw=white,line width=.7pt},
+  ratelabel/.style={font=\footnotesize\bfseries,anchor=south,inner sep=.65pt,text=ink,fill=white},
+  legendtext/.style={font=\footnotesize,anchor=west,inner sep=1pt,text=ink}
+}
+\begin{tikzpicture}[font=\sffamily]
+\begin{groupplot}[
+  group style={group size=1 by 3,vertical sep=49pt},
+  width=.86\linewidth,height=110pt,scale only axis,xmode=log,log basis x=2,
+  log ticks with fixed point, scaled ticks=false, minor tick num=0,
+  tick label style={font=\footnotesize,text=muted,/pgf/number format/1000 sep={,}},
+  axis line style={draw=muted!65,line width=.5pt},
+  tick style={draw=muted!65,line width=.45pt},
+  title style={font=\normalsize\bfseries,text=ink,yshift=3pt},
+  axis x line*=bottom,axis y line*=left,
+  tick align=outside,ymajorgrids,xmajorgrids,
+  grid style={draw=grid,line width=.48pt},
+  clip=false
+]
+\nextgroupplot[title={$2^{16}$ message symbols},xmin=1.204,xmax=10.000,ymin=31,ymax=88,xtick={1.5,2,3,4,6,8},ytick={40,50,60,70,80}]
+\addplot[draw=muted,densely dashed,line width=.85pt,no marks] coordinates {(1.3482090,79.1171875) (2.2294590,52.9921875) (2.6299990,51.2109375) (4.9655410,39.9921875) (6.3732500,39.1171875) (7.3775840,37.6171875)};
+\node[dot,fill=projected] at (axis cs:2.3629160,54.8359375) {};
+\node[dot,fill=ligerito] at (axis cs:3.0388760,54.2734375) {};
+\node[front,fill=ligerito] at (axis cs:1.3482090,79.1171875) {};
+\node[front,fill=elliptic] at (axis cs:2.2294590,52.9921875) {};
+\node[front,fill=optimized] at (axis cs:2.6299990,51.2109375) {};
+\node[front,fill=elliptic] at (axis cs:4.9655410,39.9921875) {};
+\node[front,fill=projected] at (axis cs:6.3732500,39.1171875) {};
+\node[front,fill=optimized] at (axis cs:7.3775840,37.6171875) {};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:1.3482090,79.1171875) {\(1/4\)};
+\node[ratelabel,xshift=-12pt,yshift=5pt] at (axis cs:2.2294590,52.9921875) {\(1/4\)};
+\node[ratelabel,xshift=12pt,yshift=5pt] at (axis cs:2.3629160,54.8359375) {\(1/4\)};
+\node[ratelabel,xshift=0pt,yshift=-16pt] at (axis cs:2.6299990,51.2109375) {\(1/4\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:3.0388760,54.2734375) {\(1/16\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:4.9655410,39.9921875) {\(1/16\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:6.3732500,39.1171875) {\(1/16\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:7.3775840,37.6171875) {\(1/16\)};
+\nextgroupplot[title={$2^{20}$ message symbols},xmin=12.908,xmax=150.000,ymin=48,ymax=141,xtick={15,20,40,80,120},ytick={60,80,100,120}]
+\addplot[draw=muted,densely dashed,line width=.85pt,no marks] coordinates {(14.4570840,122.9804688) (23.5666260,85.7304688) (24.4905840,80.6679688) (30.9156660,74.7304688) (80.9082080,62.0429688) (88.1972920,61.0429688) (110.4942080,56.4804688)};
+\node[dot,fill=ligerito] at (axis cs:45.2509160,84.9492188) {};
+\node[front,fill=ligerito] at (axis cs:14.4570840,122.9804688) {};
+\node[front,fill=projected] at (axis cs:23.5666260,85.7304688) {};
+\node[front,fill=elliptic] at (axis cs:24.4905840,80.6679688) {};
+\node[front,fill=optimized] at (axis cs:30.9156660,74.7304688) {};
+\node[front,fill=elliptic] at (axis cs:80.9082080,62.0429688) {};
+\node[front,fill=projected] at (axis cs:88.1972920,61.0429688) {};
+\node[front,fill=optimized] at (axis cs:110.4942080,56.4804688) {};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:14.4570840,122.9804688) {\(1/4\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:23.5666260,85.7304688) {\(1/4\)};
+\node[ratelabel,xshift=0pt,yshift=-16pt] at (axis cs:24.4905840,80.6679688) {\(1/4\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:30.9156660,74.7304688) {\(1/4\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:45.2509160,84.9492188) {\(1/16\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:80.9082080,62.0429688) {\(1/16\)};
+\node[ratelabel,xshift=12pt,yshift=5pt] at (axis cs:88.1972920,61.0429688) {\(1/16\)};
+\node[ratelabel,xshift=12pt,yshift=5pt] at (axis cs:110.4942080,56.4804688) {\(1/16\)};
+\nextgroupplot[title={$2^{24}$ message symbols},xmin=210.000,xmax=3100.000,ymin=73,ymax=188,xtick={250,500,1000,2000},ytick={90,110,130,150,170}]
+\addplot[draw=muted,densely dashed,line width=.85pt,no marks] coordinates {(239.7727510,170.9375000) (348.6942080,111.0312500) (485.2245840,100.8125000) (1329.8040000,86.5312500) (1777.9648750,86.1562500) (1897.0842090,78.3750000)};
+\node[dot,fill=projected] at (axis cs:390.3456250,120.0625000) {};
+\node[dot,fill=ligerito] at (axis cs:905.3342080,118.1250000) {};
+\node[front,fill=ligerito] at (axis cs:239.7727510,170.9375000) {};
+\node[front,fill=elliptic] at (axis cs:348.6942080,111.0312500) {};
+\node[front,fill=optimized] at (axis cs:485.2245840,100.8125000) {};
+\node[front,fill=elliptic] at (axis cs:1329.8040000,86.5312500) {};
+\node[front,fill=projected] at (axis cs:1777.9648750,86.1562500) {};
+\node[front,fill=optimized] at (axis cs:1897.0842090,78.3750000) {};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:239.7727510,170.9375000) {\(1/4\)};
+\node[ratelabel,xshift=-12pt,yshift=5pt] at (axis cs:348.6942080,111.0312500) {\(1/4\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:390.3456250,120.0625000) {\(1/4\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:485.2245840,100.8125000) {\(1/4\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:905.3342080,118.1250000) {\(1/16\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:1329.8040000,86.5312500) {\(1/16\)};
+\node[ratelabel,xshift=0pt,yshift=5pt] at (axis cs:1777.9648750,86.1562500) {\(1/16\)};
+\node[ratelabel,xshift=19pt,yshift=-4pt] at (axis cs:1897.0842090,78.3750000) {\(1/16\)};
+\end{groupplot}
+
+\coordinate (legend) at ($(group c1r1.north)+(-106pt,34pt)$);
+\node[dot,fill=elliptic] at ($(legend)+(0pt,0)$) {};
+\node[legendtext] at ($(legend)+(6pt,0)$) {ARS};
+\node[dot,fill=projected] at ($(legend)+(62pt,0)$) {};
+\node[legendtext] at ($(legend)+(68pt,0)$) {PRS};
+\node[dot,fill=optimized] at ($(legend)+(122pt,0)$) {};
+\node[legendtext] at ($(legend)+(128pt,0)$) {PRS\(^{*}\)};
+\node[dot,fill=ligerito] at ($(legend)+(188pt,0)$) {};
+\node[legendtext] at ($(legend)+(194pt,0)$) {RS};
+
+\node[text=ink,font=\small,rotate=90] at ($(group c1r2.west)+(-37pt,0)$) {Proof size (KiB)};
+\node[text=ink,font=\small] at ($(group c1r3.south)+(0,-27pt)$) {Prover time (ms, log scale)};
+\end{tikzpicture}
+\endgroup

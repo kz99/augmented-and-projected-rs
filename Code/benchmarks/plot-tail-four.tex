@@ -1,0 +1,16 @@
+\end{groupplot}
+
+\coordinate (legend) at ($(group c1r1.north)+(-106pt,34pt)$);
+\node[dot,fill=elliptic] at ($(legend)+(0pt,0)$) {};
+\node[legendtext] at ($(legend)+(6pt,0)$) {EC-ARS};
+\node[dot,fill=projected] at ($(legend)+(62pt,0)$) {};
+\node[legendtext] at ($(legend)+(68pt,0)$) {PRS};
+\node[dot,fill=optimized] at ($(legend)+(122pt,0)$) {};
+\node[legendtext] at ($(legend)+(128pt,0)$) {PRS\(^{*}\)};
+\node[dot,fill=ligerito] at ($(legend)+(188pt,0)$) {};
+\node[legendtext] at ($(legend)+(194pt,0)$) {RS};
+
+\node[text=ink,font=\small,rotate=90] at ($(group c1r2.west)+(-37pt,0)$) {Proof size (KiB)};
+\node[text=ink,font=\small] at ($(group c1r3.south)+(0,-27pt)$) {Prover time (ms, log scale)};
+\end{tikzpicture}
+\endgroup

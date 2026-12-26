@@ -1,0 +1,30 @@
+% Uniform 16-way rows of the PCS benchmark table.
+\begingroup
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{14243A}
+\definecolor{muted}{HTML}{52647A}
+\definecolor{grid}{HTML}{E2E8F0}
+\definecolor{elliptic}{HTML}{245DA8}
+\definecolor{projected}{HTML}{873B91}
+\definecolor{ligerito}{HTML}{B74625}
+\tikzset{
+  front/.style={star,star points=5,star point ratio=2.16,minimum size=10pt,
+    inner sep=0pt,outer sep=0pt,draw=white,line width=.55pt},
+  dot/.style={circle,minimum size=6.3pt,inner sep=0pt,outer sep=0pt,draw=white,line width=.7pt},
+  ratelabel/.style={font=\footnotesize\bfseries,anchor=south,inner sep=.65pt,text=ink,fill=white},
+  legendtext/.style={font=\footnotesize,anchor=west,inner sep=1pt,text=ink}
+}
+\begin{tikzpicture}[font=\sffamily]
+\begin{groupplot}[
+  group style={group size=1 by 3,vertical sep=49pt},
+  width=.86\linewidth,height=110pt,scale only axis,xmode=log,log basis x=2,
+  log ticks with fixed point, scaled ticks=false, minor tick num=0,
+  tick label style={font=\footnotesize,text=muted,/pgf/number format/1000 sep={,}},
+  axis line style={draw=muted!65,line width=.5pt},
+  tick style={draw=muted!65,line width=.45pt},
+  title style={font=\normalsize\bfseries,text=ink,yshift=3pt},
+  axis x line*=bottom,axis y line*=left,
+  tick align=outside,ymajorgrids,xmajorgrids,
+  grid style={draw=grid,line width=.48pt},
+  clip=false
+]

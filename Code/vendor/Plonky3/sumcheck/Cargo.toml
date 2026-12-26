@@ -1,0 +1,35 @@
+[package]
+name = "p3-sumcheck"
+description = "Sumcheck protocol engine (product polynomials, SVO, HVZK masks)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+serial-materialized-commit = []
+parallel = ["p3-maybe-rayon/parallel"]
+
+[dependencies]
+p3-binary-field.workspace = true
+p3-challenger.workspace = true
+p3-commit.workspace = true
+p3-field.workspace = true
+p3-matrix.workspace = true
+p3-maybe-rayon.workspace = true
+p3-multilinear-util.workspace = true
+p3-security.workspace = true
+p3-util.workspace = true
+p3-zk-codes.workspace = true
+
+itertools.workspace = true
+rand.workspace = true
+serde = { workspace = true, features = ["derive", "alloc"] }
+thiserror.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

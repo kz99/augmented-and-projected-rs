@@ -1,0 +1,56 @@
+[package]
+name = "pcs-projected"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license.workspace = true
+repository.workspace = true
+
+build="../../native/build.rs"
+
+[lib]
+path="../../src/lib.rs"
+
+[[bin]]
+name="pcs-projected"
+path="../../cli/benchmark.rs"
+test=false
+required-features = ["pcs"]
+
+[[bin]]
+name="verify-projected"
+path="../../cli/verify.rs"
+test=false
+required-features = ["pcs"]
+
+[[test]]
+name="public_api"
+path="../../tests/public_api.rs"
+required-features = ["pcs"]
+
+[[test]]
+name="code_api"
+path="../../tests/code_api.rs"
+
+[features]
+default = ["pcs"]
+pcs = ["dep:p3-multilinear-util", "dep:rand", "dep:p3-challenger", "dep:p3-commit", "dep:p3-keccak", "dep:p3-matrix", "dep:p3-merkle-tree", "dep:p3-symmetric"]
+
+[dependencies]
+rand = { workspace = true, optional = true }
+p3-binary-field.workspace = true
+p3-challenger = { workspace = true, optional = true }
+p3-commit = { workspace = true, optional = true }
+p3-field.workspace = true
+p3-keccak = { workspace = true, optional = true }
+p3-matrix = { workspace = true, optional = true }
+p3-merkle-tree = { workspace = true, optional = true }
+p3-multilinear-util = { workspace = true, optional = true }
+p3-symmetric = { workspace = true, optional = true }
+
+[dev-dependencies]
+rand.workspace = true
+p3-sumcheck.workspace = true
+
+[build-dependencies]
+cc.workspace = true

@@ -381,7 +381,7 @@ Let \(H\) be a subfield of a binary field \(\F_q\), and write \(N=|H|\). We use 
  y^2+xy=x^3+\alpha_E x^2+\beta_E,\qquad
  \alpha_E,\beta_E\in H,\quad \beta_E\ne0.
 \]
-The set \(E(H)\) consists of the solutions \((x,y)\in H^2\) and one additional point \(O\), the point at infinity. The elliptic-curve group law makes \(E(H)\) an abelian group with identity \(O\) and inverses given by \(-(x,y)=(x,y+x)\). We choose the curve so that \(|E(H)|=N\), as permitted by the trace-one case of Waterhouse's theorem~\cite[Theorem~4.4]{ECFFT}. For this order the group-structure theorem gives \(E(H)\cong\mathbb Z/N\mathbb Z\)~\cite[Theorem~9.10.13]{Galbraith}, meaning this group is cyclic. Fix a generator \(P\) of this group.
+The set \(E(H)\) consists of the solutions \((x,y)\in H^2\) and one additional point \(O\), the point at infinity. The elliptic-curve group law makes \(E(H)\) an abelian group with identity \(O\) and inverses given by \(-(x,y)=(x,y+x)\). We choose the curve so that \(|E(H)|=N\), as permitted by the trace-one case of Waterhouse's theorem~\cite[Theorem~4.4]{ECFFT}. For this order the group-structure theorem gives \(E(H)\cong\mathbb Z/N\mathbb Z\), meaning this group is cyclic. Fix a generator \(P\) of this group.
 
 Write \(\pi_0(Q)=Q_x\) for the first coordinate of an affine point \(Q\), and set \(\pi_0(O)=\infty\). If \((x,y)\) lies on the curve, the points with first coordinate \(x\) are \((x,y)\) and \((x,y+x)\). They coincide when \(x=0\). Thus \(\pi_0(Q)=\pi_0(Q')\) exactly when \(Q'=Q\) or \(Q'=-Q\). In particular, a coset \(C\) disjoint from \(-C=\{-Q:Q\in C\}\) projects to \(|C|\) distinct field elements.
 
@@ -502,7 +502,7 @@ Let $\mc R$ be an oracle relation with oracle words in $\Sigma^n$, and let $\del
 where $\Delta(y,c)=|\{j\in[n]:y_j\ne c_j\}|/n$ is relative Hamming distance. For an interleaved code, each symbol is a column, so a column agrees only when all its entries agree.
 \end{definition}
 
-The source and target may have different proximity radii $\delta$ and $\delta'$. If the source statement has no witness in $\mc R^{\le\delta}$, the reduction should reject or return a target statement with no witness in $(\mc R')^{\le\delta'}$. We use the round-by-round definition of Block, Garreta, Katz, Thaler, Tiwari, and {\fontencoding{T1}\selectfont Zaj\k{a}c}~\cite[Definition~3.12]{BlockEtAlFRI}, with this terminal condition for a reduction.
+The source and target may have different proximity radii $\delta$ and $\delta'$. If the source statement has no witness in $\mc R^{\le\delta}$, the reduction should reject or return a target statement with no witness in $(\mc R')^{\le\delta'}$. We use the round-by-round definition of soundness~\cite{BlockEtAlFRI}, with this terminal condition for a reduction.
 
 \begin{definition}
 An IOR has \emph{round-by-round soundness} from $\mc R^{\le\delta}$ to $(\mc R')^{\le\delta'}$ with errors $(\varepsilon_1,\ldots,\varepsilon_r)$ if, for every source statement $(x,y)$, there is a set of transcripts called \emph{doomed} satisfying the following conditions.
@@ -523,7 +523,7 @@ Composing such reductions and checking the final statement directly gives an IOP
 
 When showing list-decoding for our new code constructions, it will be helpful to state some of our required properties in the language of subspace designs.
 
-\begin{definition}[{\cite[Definition~7]{GXSubcodes}, \cite[Definition~3]{GK}}]
+\begin{definition}[{\cite{GXSubcodes,GK}}]
 \label{def:strong-subspace-design}
 Let \(\mathcal V\) be a finite-dimensional vector space over \(\F_q\). A family of subspaces \(H_1,\ldots,H_h\subseteq\mathcal V\) is a \emph{strong \((\ell,D_\ell)\)-subspace design} if every \(\ell\)-dimensional subspace \(U\subseteq\mathcal V\) satisfies
 \[
@@ -725,7 +725,7 @@ Let \(H_j=\{m\in\F_q^k:F_m(\xi_{j,u})=0\text{ for }0\le u<w\}\). The random weig
 
 At this stage, the list decoding argument holds for any parent evaluation domain $\mc{D}$ and any linear parent encoder $\mc{C}$. These will be fixed later on for efficient encoding.
 
-\begin{lemma}[{\cite[Lemma~6.3]{BCDZ}, see also~\cite{FSS} and~\cite[Proposition~6.2]{FG}}]
+\begin{lemma}[{\cite[Lemma~6.3]{BCDZ}, see also~\cite{FSS,FG}}]
 \label[lemma]{lem:bcdz-wronskian}
 Let \(G_1,\ldots,G_\ell\) be a basis of an \(\ell\)-dimensional space \(\mathcal G\subseteq\F^{<K}[X]\), and let \(\gamma\in\F^\times\) have order at least \(K\). The folded Wronskian of this basis is
 \[
@@ -1068,7 +1068,7 @@ For \(\ell\geq 1\) and \(0<t<n\), we say that a code \(\C\subseteq\F_q^n\) is an
 \end{equation}
 \end{definition*}
 
-Chen and Zhang~\cite[Definition~B.2 and Theorem~B.3]{CZDesign} use a strong subspace design to bound the dimensions of the full coordinate kernels restricted to the span of the differences of words in \(L\). Here we only require a bound on the affine dimensions of the sets \(L_j(y)\).
+Chen and Zhang~\cite{CZDesign} use a strong subspace design to bound the dimensions of the full coordinate kernels restricted to the span of the differences of words in \(L\). Here we only require a bound on the affine dimensions of the sets \(L_j(y)\).
 
 \begin{lemma}\label[lemma]{lem:design-list}
 Suppose \(\C\) is an \((\ell,t)\)-design code. Then \(\C\) is list-decodable with list size \(\ell\) up to radius
@@ -1736,12 +1736,6 @@ E.~Ben-Sasson, A.~Chiesa, and N.~Spooner.
 \newblock Full version, Cryptology ePrint Archive, Paper 2016/116.
 \newblock \url{https://eprint.iacr.org/2016/116}.
 
-\bibitem[BDGP24]{BDGP}
-A.~Bishnoi, J.~D'haeseleer, D.~Gijswijt, and A.~Potukuchi.
-\newblock \emph{Blocking Sets, Minimal Codes and Trifferent Codes}.
-\newblock Journal of the London Mathematical Society, 2024.
-\newblock \url{https://arxiv.org/abs/2301.09457}.
-
 \bibitem[BG26]{BEEP}
 R.~Bloemen and A.~Garreta.
 \newblock \emph{BEEP: IOPPs from List Decoding with Better Elimination of Pretenders}.
@@ -2123,7 +2117,7 @@ For each row of Table~\ref{tab:elliptic-codes} with list bound \(2^b\), we apply
  \ge j\left(h-\frac{k}{d}\right).
 \]
 If \(r=k+1\), the first term of~\eqref{eq:list-prob} is zero.
-We choose \(Z_j\) so that \(U_j\le 2^{-170}\), using \(\genfrac{[}{]}{0pt}{}{a}{j}_{\!q}\le 2q^{j(a-j)}\) for \(j\le a\)~\cite[Lemmas~2.2--2.3]{BDGP}. If \(\prod_{j=1}^\ell G(Z_j)<L\), then \(K_\ell=0\). Otherwise, every tuple in the definition of \(K_\ell\) satisfies \(\prod_{j=1}^\ell G(z_j)\ge L\), so for any \(\lambda\ge0\),
+We choose \(Z_j\) so that \(U_j\le 2^{-170}\), using \(\genfrac{[}{]}{0pt}{}{a}{j}_{\!q}\le 2q^{j(a-j)}\) for \(j\le a\). If \(\prod_{j=1}^\ell G(Z_j)<L\), then \(K_\ell=0\). Otherwise, every tuple in the definition of \(K_\ell\) satisfies \(\prod_{j=1}^\ell G(z_j)\ge L\), so for any \(\lambda\ge0\),
 \[
  K_\ell\le \left(\frac{G(Z_1)}{L}\right)^\lambda
        \prod_{j=2}^\ell\max_{z\in\{0,\ldots,Z_j\}} I(z)G(z)^\lambda .
@@ -2186,7 +2180,7 @@ Let \(p=|A|\) and \(d=\affdim(A)\). By our choice of \(A\), every nonempty subse
 \]
 
 \emph{Partitioning the list.}
-Note that \(A=S\cap\aff(A)\), since otherwise we could add another word to \(A\) without increasing its affine dimension. Extend an affine basis \(c_0,\ldots,c_d\) of \(A\) to an affine basis \(c_0,\ldots,c_r\) of \(S\). As in the proof of \cref{lem:design-list} and~\cite[Definition~17]{GGRandomLinear}, partition \(S\) according to the first affine span containing each word. Specifically, let \(s=r-d\) and set
+Note that \(A=S\cap\aff(A)\), since otherwise we could add another word to \(A\) without increasing its affine dimension. Extend an affine basis \(c_0,\ldots,c_d\) of \(A\) to an affine basis \(c_0,\ldots,c_r\) of \(S\). As in the proof of \cref{lem:design-list} and~\cite{GGRandomLinear}, partition \(S\) according to the first affine span containing each word. Specifically, let \(s=r-d\) and set
 \[
  P_i=S\cap\bigl(\aff\{c_0,\ldots,c_{d+i}\}
           \setminus\aff\{c_0,\ldots,c_{d+i-1}\}\bigr),\qquad 1\le i\le s.
@@ -2310,7 +2304,7 @@ After choosing \(a+1\) affinely independent points, every remaining set is equal
 \emph{Agreements across different parts.}
 Recall that \(h_j\) is the number of parts among \(A,P_1,\ldots,P_s\) containing a word whose projection agrees with \(y\) at coordinate \(j\).
 
-Let \(D_j\) consist of all the points in \(A_j(y)\) and, as in~\cite[Definition~18]{GGRandomLinear}, one point from each nonempty \(P_i\cap S_j(y)\). Let
+Let \(D_j\) consist of all the points in \(A_j(y)\) and, as in~\cite{GGRandomLinear}, one point from each nonempty \(P_i\cap S_j(y)\). Let
 \[
  V_j=\spa\{\alpha-\beta:\alpha,\beta\in D_j\}.
 \]
@@ -3014,7 +3008,7 @@ Let \(\mc C\subseteq\F_q^n\) be a linear \((1-A/n,L)\)-list-decodable code. Supp
 \end{lemma}
 
 \begin{proof}
-We apply the projection argument of~\cite[Lemma~3.5]{FTYZ} to all \(b\) rows at once. Choose a uniform \(\F_q\)-linear map \(\pi:K\to\F_q\) and apply it to every coordinate. For a fixed candidate \(c\), each of its at most \(n-A\) disagreements with \(y\) disappears with probability \(1/q\). With probability at least \(1-(n-A)/q\), the projected agreement set is therefore exactly \(\operatorname{Agr}(c,y)\).
+We apply the projection argument of~\cite{FTYZ} to all \(b\) rows at once. Choose a uniform \(\F_q\)-linear map \(\pi:K\to\F_q\) and apply it to every coordinate. For a fixed candidate \(c\), each of its at most \(n-A\) disagreements with \(y\) disappears with probability \(1/q\). With probability at least \(1-(n-A)/q\), the projected agreement set is therefore exactly \(\operatorname{Agr}(c,y)\).
 
 Whenever this set is preserved, \(c\) is the only candidate with image \(\pi(c)\). Indeed, if \(\pi(c')=\pi(c)\), every coordinate where \(c'\) agrees with \(y\) is also one where \(\pi(c)\) agrees with \(\pi(y)\), and hence where \(c\) agrees with \(y\). Thus \(c'\) and \(c\) agree on at least \(A\) coordinates, which determine every row. By linearity of \(\mc C\), the candidates whose agreement sets are preserved have distinct images in \(\Lambda(\mc C,\pi(y),A)\), a list of size at most \(L\). Taking expectations gives~\eqref{eq:extension-list-bound}.
 \end{proof}
@@ -3115,7 +3109,7 @@ Otherwise, take two pairs \((\gamma,c_\gamma),(\gamma',c_{\gamma'})\in\mc A\) wi
 
 Every point \((\beta,c_\beta)\) on this line is consistent with the out-of-domain replies folded at \((\rho_{j-1},\beta)\), since its evaluations and the folded replies are affine in \(\beta\) and agree at \(\gamma,\gamma'\). Let \(a\) be the table with halves \(c_0,c_1\). It matches the replies at prefix \(\rho_{j-1}\), and its fold at \(\beta\) is \(c_\beta\).
 
-For each pair \((\beta,c_\beta)\in\mc A\), consider the columns where the encoding of \(c_\beta\) agrees with \(f^{(i)}_{(\rho_{j-1},\beta)}\). A column shared by two pairs is an agreement for \(a\) before folding, since two distinct folds determine the original column~\cite[Lemma~3.3]{FTYZ}. Each pair must therefore have at least \(d_i+1\) agreement columns unique to it. Otherwise, at least \(A_i+jd_i-d_i=A_i+(j-1)d_i\) of its agreement columns would be shared with some other pair, giving \(a\) enough agreement to belong to \(\mathsf{Cand}_{j-1}\). This contradicts the choice of the pairs in \(\mc A\).
+For each pair \((\beta,c_\beta)\in\mc A\), consider the columns where the encoding of \(c_\beta\) agrees with \(f^{(i)}_{(\rho_{j-1},\beta)}\). A column shared by two pairs is an agreement for \(a\) before folding, since two distinct folds determine the original column~\cite{FTYZ}. Each pair must therefore have at least \(d_i+1\) agreement columns unique to it. Otherwise, at least \(A_i+jd_i-d_i=A_i+(j-1)d_i\) of its agreement columns would be shared with some other pair, giving \(a\) enough agreement to belong to \(\mathsf{Cand}_{j-1}\). This contradicts the choice of the pairs in \(\mc A\).
 
 The full agreement set of one pair and the unique agreement columns of the other pairs are disjoint, so
 \[
@@ -3162,7 +3156,7 @@ Fix a doomed transcript after round \(\kappa_i\) and a child oracle. A candidate
 
 It remains to show that the child's first batch is good. The child oracle fixes all the lists \(S_{i+1}\) and \(S_{i+1,\rho}\), each of size at most \(L^\star_{i+1}\) by \cref{lem:extension-list-bound}. For any two distinct tables from one list, a nonzero row of their difference has an MLE of degree at most \(m_{i+1}\). By the Schwartz--Zippel lemma and independence, the tables have identical evaluations on the batch with probability at most \((m_{i+1}/q)^{\mathsf u_{i+1}}\). A union bound over pairs in \(S_{i+1}\) bounds the failure of initial uniqueness.
 
-At any fixed prefix \(\rho\), average the number of colliding pairs in \(S_{i+1,(\rho,\gamma)}\) over \(\gamma\), using the count of~\cite[Lemma~3.2]{FTYZ}. If \(t\) tables match the folded replies at a challenge, they contribute \(\binom t2\) collisions. Since \(t\le 1+\binom t2\), an average collision count of at most one gives an average list size of at most two for every reply table. Markov's inequality bounds the failure probability at this prefix by the expected average collision count, at most \(\frac{L^\star_{i+1}(L^\star_{i+1}-1)}{2}(m_{i+1}/q)^{\mathsf u_{i+1}}\). A union bound over all prefixes and the initial uniqueness failure gives
+At any fixed prefix \(\rho\), average the number of colliding pairs in \(S_{i+1,(\rho,\gamma)}\) over \(\gamma\), using the count of~\cite{FTYZ}. If \(t\) tables match the folded replies at a challenge, they contribute \(\binom t2\) collisions. Since \(t\le 1+\binom t2\), an average collision count of at most one gives an average list size of at most two for every reply table. Markov's inequality bounds the failure probability at this prefix by the expected average collision count, at most \(\frac{L^\star_{i+1}(L^\star_{i+1}-1)}{2}(m_{i+1}/q)^{\mathsf u_{i+1}}\). A union bound over all prefixes and the initial uniqueness failure gives
 \begin{equation}\label{eq:child-good-batch}
  \Pr_{Z_{i+1,1}}\!\left[Z_{i+1,1}\text{ is not good for }f^{(i+1)}\right]
  \le \varepsilon_{i+1}^{\rm first}.

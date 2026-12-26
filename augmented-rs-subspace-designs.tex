@@ -414,7 +414,7 @@ Recall that the usual FFT writes \(F(X)=F_0(X^2)+XF_1(X^2)\). Here we use \(\psi
 \]
 We recursively evaluate \(F_0\) and \(F_1\) on \(\mathcal D_{i+1}\). For each \(\eta\in\mathcal D_{i+1}\), we use the two values \(F_0(\eta)\) and \(F_1(\eta)\) to recover \(F\) at both preimages of \(\eta\).
 
-In characteristic two, we use the polynomial basis and FFT of Ben-Sasson, Carmon, Kopparty, and Levit~\cite[Sections~5.2 and~6.1]{ECFFT2}. In place of \((1,X)\), we use the basis \((X+u_i,u_i)\) for the linear polynomials, where \(u_i=\beta_i^{1/4}\). Define \(\mathcal B_{i,1}=(1)\). For each \(B\in\mathcal B_{i+1,t}\), include the following two polynomials in \(\mathcal B_{i,2t}\)
+In characteristic two, we use the polynomial basis and FFT of Ben-Sasson, Carmon, Kopparty, and Levit~\cite{ECFFT2}. In place of \((1,X)\), we use the basis \((X+u_i,u_i)\) for the linear polynomials, where \(u_i=\beta_i^{1/4}\). Define \(\mathcal B_{i,1}=(1)\). For each \(B\in\mathcal B_{i+1,t}\), include the following two polynomials in \(\mathcal B_{i,2t}\)
 \[
  X^{t-1}(X+u_i)B\bigl(\psi^{(i)}(X)\bigr),\qquad
  X^{t-1}u_i B\bigl(\psi^{(i)}(X)\bigr).
@@ -446,7 +446,7 @@ We will bound the number of zeros of a nonzero rational function on \(E\) by cou
 
 To measure multiplicity at an affine point \(Q=(\xi,\eta)\), we express both coordinates in a single formal variable \(s\), called a local parameter at \(Q\). When \(\xi\ne0\), take \(s=x-\xi\), so \(x(s)=\xi+s\). The curve equation determines a unique power series \(y(s)=\eta+c_1s+c_2s^2+\cdots\) which one can compute by substituting \(x(s),y(s)\) into the equation and comparing coefficients of \(s\). This gives \(\eta+\xi c_1=\xi^2\). At each subsequent power \(s^j\), the only term involving the new coefficient \(c_j\) is \(\xi c_j\), so the earlier coefficients determine \(c_j\).
 
-When \(\xi=0\), take \(s=y-\eta\) instead. Then \(y(s)=\eta+s\), and the curve equation determines \(x(s)\) with \(x(0)=0\) by the same procedure, since the coefficient of each new term of \(x(s)\) is \(\eta=\sqrt{\beta_E}\ne0\). At the point at infinity \(O\), a local parameter is \(s=x/y\). There \(x(s)\) and \(y(s)\) are Laurent series, which allow finitely many negative powers of \(s\)~\cite[Section~7.3]{Galbraith}.
+When \(\xi=0\), take \(s=y-\eta\) instead. Then \(y(s)=\eta+s\), and the curve equation determines \(x(s)\) with \(x(0)=0\) by the same procedure, since the coefficient of each new term of \(x(s)\) is \(\eta=\sqrt{\beta_E}\ne0\). At the point at infinity \(O\), a local parameter is \(s=x/y\). There \(x(s)\) and \(y(s)\) are Laurent series, which allow finitely many negative powers of \(s\)~\cite{Galbraith}.
 
 For a nonzero rational function \(f=A/B\), its order at a point $Q$ is defined as follows. Substitute \(x(s),y(s)\) into both \(A\) and \(B\), and suppose the first nonzero terms of the resulting series are \(a s^i\) and \(b s^j\), respectively. Then \(\operatorname{ord}_Q(f)=i-j\).
 
@@ -481,7 +481,7 @@ A \emph{relation} $\mc R$ is a set of pairs $(s,w)$, where $s$ is a statement an
 \begin{definition}
 An \emph{interactive oracle reduction} (IOR) is an interactive protocol between a Verifier and Prover. Let $\mc{R}$ and $\mc{R}'$ be the source and target relations, respectively. In an honest execution, \Prover{} receives $(x,y,w)\in\mc R$, and \Verifier{} receives $x$ and oracle access to $y$.
 
-In each round $j$, \Prover{} sends an oracle $\Pi_j$. \Verifier{} may query $y$, the new oracle $\Pi_j$, or any earlier oracle $\Pi_1,\ldots,\Pi_{j-1}$. They then send a message $\rho_j$ to \Prover{}. We use public coins, so $\rho_j$ is an independent uniform string in $\{0,1\}^{r_j}$~\cite[Section~3.1]{CFW}.
+In each round $j$, \Prover{} sends an oracle $\Pi_j$. \Verifier{} may query $y$, the new oracle $\Pi_j$, or any earlier oracle $\Pi_1,\ldots,\Pi_{j-1}$. They then send a message $\rho_j$ to \Prover{}. We use public coins, so $\rho_j$ is an independent uniform string in $\{0,1\}^{r_j}$~\cite{CFW}.
 
 After the last round, \Verifier{} may make further oracle queries. They either reject or return an explicit instance $x'$ and a description of how to answer each query to $y'$ using oracles sent by the prover. \Prover{} returns a witness $w'$.
 \end{definition}
@@ -490,7 +490,7 @@ After the last round, \Verifier{} may make further oracle queries. They either r
 The reduction has \emph{perfect completeness} if, for every $(x,y,w)\in\mc R$, the honest interaction returns $(x',y',w')\in\mc R'$ with probability one.
 \end{definition}
 
-For our applications to interactive oracle proofs of proximity (IOPPs)~\cite{FRI,STIR,WHIR,MZ25} and polynomial commitment schemes, we measure soundness with respect to a proximity relation. We fix the explicit instance $x$ and ask how close the oracle $y$ is to an oracle consistent with $x$, as in WHIR~\cite[Section~3.1]{WHIR}.
+For our applications to interactive oracle proofs of proximity (IOPPs)~\cite{FRI,STIR,WHIR,MZ25} and polynomial commitment schemes, we measure soundness with respect to a proximity relation. We fix the explicit instance $x$ and ask how close the oracle $y$ is to an oracle consistent with $x$, as in WHIR~\cite{WHIR}.
 
 \begin{definition}
 Let $\mc R$ be an oracle relation with oracle words in $\Sigma^n$, and let $\delta\in[0,1]$. The \emph{proximity relation} at radius $\delta$ is
@@ -1052,7 +1052,7 @@ Concretely, projected Reed--Solomon codes are slower to encode than elliptic-cur
 
 \subsection{A Generic Condition for List-Decoding}
 
-We start by giving a condition for list-decoding, which we call \((\ell,t)\)-design. This condition is implicit in the list-decoding argument of Chen and Zhang~\cite[Sections~2.2--2.3 and Appendix~B]{CZDesign}.
+We start by giving a condition for list-decoding, which we call \((\ell,t)\)-design. This condition is implicit in the list-decoding argument of Chen and Zhang~\cite{CZDesign}.
 
 For a nonempty set \(S\subseteq\F_q^n\), write \(\affdim(S)\) for its affine dimension, which, recall, is the dimension of the smallest affine subspace containing \(S\).
 
@@ -1079,7 +1079,7 @@ Suppose \(\C\) is an \((\ell,t)\)-design code. Then \(\C\) is list-decodable wit
 
 \begin{proof}
 Let \(A=\left\lceil t+\frac{n-t}{\ell+1}\right\rceil\) be the corresponding agreement threshold.
-Suppose for the sake of contradiction that there are \(\ell+1\) distinct codewords that each agree with a received word \(y\) on at least \(A\) coordinates. Let \(L\) be the list of these codewords. We will find a sublist \(S\subseteq L\) of size at least two that violates the \((\ell,t)\)-design condition~\eqref{eq:list-design}. We follow the argument of Chen and Zhang~\cite[Section~2.2 and Appendix~B]{CZDesign}, using the presentation of Goyal and Guruswami~\cite[Section~3.2 and Appendix~B.1]{GGRandomLinear}.
+Suppose for the sake of contradiction that there are \(\ell+1\) distinct codewords that each agree with a received word \(y\) on at least \(A\) coordinates. Let \(L\) be the list of these codewords. We will find a sublist \(S\subseteq L\) of size at least two that violates the \((\ell,t)\)-design condition~\eqref{eq:list-design}. We follow the argument of Chen and Zhang~\cite{CZDesign}, using the presentation of Goyal and Guruswami~\cite{GGRandomLinear}.
 
 For each \(S\subseteq L\), let
 \[

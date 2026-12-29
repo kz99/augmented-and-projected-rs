@@ -6,6 +6,8 @@ Venkatesan Guruswami and Kai Zhe Zheng · [*Near-Capacity List-Decoding and Poly
 
 We give two randomized constructions of codes that are list-decodable near capacity and encodable in $O(n \log n)$ field operations. This repository implements both constructions over $\mathbb{F}_{2^{128}}$. You can use the encoders independently or compare them with ordinary Reed–Solomon codes in the same [Ligerito](https://angeris.github.io/papers/ligerito.pdf) polynomial commitment scheme.
 
+> **Research prototype.** This code is intended for research and benchmarking only. Do not use it in production.
+
 ## Proof size and running time
 
 For a message of $2^{24}$ field elements, projected RS with an optimized schedule (PRS\*) at rate 1/4 gives **15% smaller proofs and 46% lower prover time** than ordinary RS at rate 1/16. Verification takes 1.22 ms, compared with 0.43 ms for RS.
@@ -20,7 +22,7 @@ For a message of $2^{24}$ field elements, projected RS with an optimized schedul
 
 Each proof opens one multilinear evaluation. PRS\* uses the same initial code as PRS and varies the rates and window widths at later folds to reduce proof size. We report medians over 15 trials on an Apple M2 Pro with eight prover workers and one verifier worker. Proof sizes include the commitment. Timings exclude setup and preprocessing. [See all 24 configurations.](Code/benchmarks/paper/README.md)
 
-> **Research implementation.** We benchmark the [Appendix E.4 variant](augmented-rs-subspace-designs.pdf#page=70) with one batch of out-of-domain samples per commitment and zero agreement loss. The 100-bit round-by-round soundness target applies to the interactive protocol under the stated list bounds. It does not certify the Fiat–Shamir implementation.
+> **Soundness.** We benchmark the [Appendix E.4 variant](augmented-rs-subspace-designs.pdf#page=70) with one batch of out-of-domain samples per commitment and zero agreement loss. The 100-bit round-by-round soundness target applies to the interactive protocol under the stated list bounds. It does not certify the Fiat–Shamir implementation.
 
 ## Reproduce the paper
 
@@ -50,15 +52,9 @@ python3 -B run.py
 
 The [implementation guide](Code/README.md) covers the Rust API, setup, standalone verification and tests. Run `python3 -B check.py` to check the implementation and archived measurements without repeating the timings.
 
-## Build and cite the paper
+## Citation
 
-The [LaTeX source](augmented-rs-subspace-designs.tex) includes the bibliography and loads [Figure 1](figures/pcs-pareto-100.tex). From the repository root with a recent TeX Live installation, run
-
-```sh
-latexmk -pdf -interaction=nonstopmode -halt-on-error augmented-rs-subspace-designs.tex
-```
-
-If you use the code or benchmarks in your research, please cite the [paper](augmented-rs-subspace-designs.pdf). [Citation metadata](CITATION.cff) is available for reference managers.
+If you use our code or benchmarks, please cite the ePrint version of our paper.
 
 ## License
 
